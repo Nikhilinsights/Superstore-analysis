@@ -41,6 +41,6 @@ The project uses the Superstore sales dataset for analyzing business performance
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/superstore-sales-dashboard.git
+git clone https://github.com/Nikhilinsights/superstore-sales-dashboard.git
 
 
