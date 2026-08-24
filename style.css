@@ -1,0 +1,634 @@
+/* ============================================================
+   SUPERSTORE SALES DASHBOARD
+   FINAL PROFESSIONAL LAYOUT
+   ============================================================ */
+
+/* ============================================================
+   MAIN APP
+   ============================================================ */
+
+.stApp {
+    background: #f5f7fb;
+}
+
+.block-container {
+    padding-top: 1.2rem;
+    padding-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+}
+
+/* FULL WIDTH MAIN CONTENT */
+
+[data-testid="stAppViewContainer"] {
+    width: 100% !important;
+}
+
+[data-testid="stAppViewContainer"] > .main {
+    width: 100% !important;
+}
+
+[data-testid="stAppViewContainer"] > .main > div {
+    width: 100% !important;
+}
+
+[data-testid="stAppViewContainer"] .block-container {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+
+/* ============================================================
+   SIDEBAR COLLAPSE / EXPAND ARROW
+   Keep these fully visible and clickable at all times so the
+   dashboard can be toggled to full width and back.
+   ============================================================ */
+
+/* Arrow inside the sidebar (collapses it). Colors only. */
+[data-testid="stSidebarCollapseButton"] button {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-radius: 7px !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button:hover {
+    background: rgba(255, 255, 255, 0.22) !important;
+}
+
+[data-testid="stSidebarCollapseButton"] svg {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+}
+
+/* Arrow that appears top-left of the main area when sidebar is
+   collapsed (brings the sidebar back). We only touch colors here --
+   NOT position/z-index, since Streamlit needs its own fixed
+   positioning to float this button correctly above the content. */
+[data-testid="stExpandSidebarButton"] button {
+    color: #172a4d !important;
+    background: #ffffff !important;
+    border: 1px solid #e4e9f1 !important;
+    border-radius: 7px !important;
+    box-shadow: 0 2px 8px rgba(26, 44, 80, 0.12) !important;
+}
+
+[data-testid="stExpandSidebarButton"] button:hover {
+    background: #f5f7fb !important;
+}
+
+[data-testid="stExpandSidebarButton"] svg {
+    fill: #172a4d !important;
+    color: #172a4d !important;
+}
+
+/* Main content uses the full available width when the sidebar is collapsed */
+[data-testid="stAppViewContainer"] > .main {
+    width: 100% !important;
+}
+
+[data-testid="stAppViewContainer"] > .main > div {
+    width: 100% !important;
+}
+
+[data-testid="stAppViewContainer"] .main .block-container {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+
+/* ============================================================
+   SIDEBAR
+   FIX: previously used min-width + max-width (230px each).
+   min-width always wins over an inline width, so when Streamlit's
+   JS tried to collapse the sidebar (by setting width:0 inline),
+   min-width blocked it -- causing the stuck / blank-white sidebar
+   on arrow click. Using a plain `width` lets collapse/expand work
+   normally while still keeping the sidebar at a fixed size when open.
+   ============================================================ */
+
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #062557 0%, #102d68 55%, #172c75 100%);
+    width: 230px;
+}
+
+section[data-testid="stSidebar"] > div {
+    padding-top: 1.2rem;
+    padding-bottom: 1rem;
+}
+
+.sidebar-title {
+    text-align: center;
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.sidebar-subtitle {
+    text-align: center;
+    color: #9eafd0;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+.sidebar-section {
+    color: #8fa8d4;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-top: 18px;
+    margin-bottom: 7px;
+}
+
+
+/* ============================================================
+   SIDEBAR RADIO
+   ============================================================ */
+
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 3px;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    color: #dce6f7;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 7px;
+    border-radius: 7px;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* ============================================================
+   SIDEBAR SELECTBOX / DATE INPUT
+   ============================================================ */
+
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
+section[data-testid="stSidebar"] div[data-baseweb="input"] {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 7px;
+    min-height: 34px;
+}
+
+section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+section[data-testid="stSidebar"] div[data-baseweb="input"] input {
+    color: #edf3ff;
+    font-size: 11px;
+}
+
+section[data-testid="stSidebar"] label {
+    color: #b7c6df;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   DASHBOARD TITLE
+   ============================================================ */
+
+.dashboard-header {
+    position: relative;
+    width: 100%;
+}
+
+.dashboard-title {
+
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    text-align: center;
+    color: #10264c !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    line-height: 1.4;
+    margin-top: 0;
+    margin-bottom: 12px;
+    overflow: visible !important;
+}
+
+
+
+.title-line {
+    width: 48px;
+    height: 3px;
+    margin: 7px auto 8px auto;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #2878f0, #8b4de8);
+}
+
+
+/* ============================================================
+   DATE BADGE (top right, floats over the centered title)
+   ============================================================ */
+
+.date-badge {
+    position: absolute;
+    top: 4px;
+    right: 0;
+
+    background: #ffffff;
+    border: 1px solid #e4e9f1;
+    border-radius: 9px;
+    box-shadow: 0 4px 14px rgba(26, 44, 80, 0.06);
+
+    padding: 9px 14px;
+
+    text-align: center;
+    color: #33456e;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .date-badge {
+        position: static;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+}
+
+
+
+
+/* ============================================================
+   KPI ROW
+   ============================================================ */
+
+.kpi-card {
+    width: 100%;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border-radius: 13px;
+    border: 1px solid #e7ebf3;
+
+    padding: 16px 14px;
+
+    box-shadow: 0 4px 14px rgba(26, 44, 80, 0.07);
+
+    display: flex;
+    align-items: center;
+
+    height: 88px;
+}
+
+.kpi-card > * {
+    box-sizing: border-box;
+}
+
+.kpi-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+
+/* ============================================================
+   KPI ICON
+   ============================================================ */
+
+.kpi-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 11px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 17px;
+    font-weight: 800;
+    color: white;
+}
+
+.blue-icon   { background: linear-gradient(135deg, #376ff2, #6548e8); }
+.green-icon  { background: linear-gradient(135deg, #13b67a, #08a66f); }
+.orange-icon { background: linear-gradient(135deg, #ffae27, #ff7c2b); }
+.purple-icon { background: linear-gradient(135deg, #8e4de8, #6541d8); }
+.pink-icon   { background: linear-gradient(135deg, #ef4b86, #d63577); }
+
+
+/* ============================================================
+   KPI CONTENT
+   ============================================================ */
+
+.kpi-content {
+    text-align: left;
+}
+
+.kpi-label {
+    color: #66758f;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.kpi-value {
+    color: #142746;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-top: 3px;
+}
+
+
+/* ============================================================
+   SPACE BETWEEN KPI AND CHARTS
+   ============================================================ */
+
+.kpi-chart-gap {
+    height: 22px;
+    width: 100%;
+}
+
+
+/* ============================================================
+   STREAMLIT COLUMNS
+   ============================================================ */
+
+div[data-testid="stHorizontalBlock"] {
+    gap: 18px;
+    align-items: stretch;
+    margin-bottom: 18px;
+}
+
+div[data-testid="column"] {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ============================================================
+   MATPLOTLIB CHART CONTAINER
+   ============================================================ */
+
+div[data-testid="stPyplot"] {
+    width: 100% !important;
+    height: 310px !important;
+    min-height: 310px !important;
+    max-height: 310px !important;
+
+    box-sizing: border-box;
+    background: #ffffff;
+
+    border: 1px solid #e8ecf3;
+    border-radius: 13px;
+    padding: 5px !important;
+
+    box-shadow: 0 4px 14px rgba(30, 48, 80, 0.055);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 0 !important;
+}
+
+div[data-testid="stPyplot"] > div {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+div[data-testid="stPyplot"] img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+
+/* ============================================================
+   CHART ROW GAP
+   ============================================================ */
+
+.chart-row-gap {
+    height: 2px;
+}
+
+
+/* ============================================================
+   MAP
+   ============================================================ */
+
+.map-space {
+    height: 20px;
+}
+
+div[data-testid="stPlotlyChart"] {
+    width: 100% !important;
+    background: #ffffff;
+
+    border: 1px solid #e8ecf3;
+    border-radius: 13px;
+    padding: 4px;
+
+    box-shadow: 0 4px 14px rgba(30, 48, 80, 0.055);
+    margin-top: 0;
+}
+
+
+
+/* ============================================================
+   FORECAST
+   ============================================================ */
+
+.forecast-heading {
+    color: #172a4d;
+    font-size: 16px;
+    font-weight: 800;
+    margin-top: 15px;
+    margin-bottom: 7px;
+}
+
+
+/* ============================================================
+   DATAFRAME
+   ============================================================ */
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid #e4e9f1;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   DOWNLOAD BUTTON
+   ============================================================ */
+
+.stDownloadButton {
+    margin-top: 12px;
+}
+
+.stDownloadButton > button {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #13a875, #0b9568);
+    color: white;
+    border: none;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 16px;
+}
+
+.stDownloadButton > button:hover {
+    background: linear-gradient(90deg, #0b9568, #087b57);
+    color: white;
+}
+
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.stButton > button {
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(90deg, #3678f2, #6548e8);
+    color: white;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   SELECT BOX
+   ============================================================ */
+
+div[data-baseweb="select"] > div {
+    border-radius: 8px;
+    border: 1px solid #d8dfeb;
+}
+
+
+/* ============================================================
+   HIDE DEFAULT MENU / FOOTER
+   ============================================================ */
+
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+
+
+/* ============================================================
+   STREAMLIT SPACING
+   ============================================================ */
+
+div[data-testid="stVerticalBlock"] {
+    gap: 0.25rem;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1200px) {
+
+    section[data-testid="stSidebar"] {
+        width: 210px;
+    }
+
+    .dashboard-title {
+        font-size: 26px;
+    }
+
+    .kpi-value {
+        font-size: 18px;
+    }
+
+    .kpi-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 15px;
+    }
+
+    div[data-testid="stPyplot"] {
+        height: 290px !important;
+        min-height: 290px !important;
+        max-height: 290px !important;
+    }
+}
+
+/* ============================================================
+   MAIN st.title() HEADING
+   
+   ============================================================ */
+
+h1 {
+    color: #10264c !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+    line-height: 2.5 !important;
+    margin-top: 0 !important;
+    margin-bottom: 6px !important;
+    overflow: visible !important;
+}
+
+[data-testid="stMarkdownContainer"]:has(h1) {
+    overflow: visible !important;
+    height: auto !important;
+}
+
+[data-testid="stHeadingWithActionElements"] {
+    overflow: visible !important;
+    height: auto !important;
+}
+/* =========================================================
+   BUSINESS INSIGHTS
+   ========================================================= */
+
+.business-insights-title {
+    color: #000000 !important;
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+.insight-card {
+    background-color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    border-radius: 10px;
+    padding: 18px;
+    height: 125px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+
+.insight-title {
+    color: #000000 !important;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.insight-value {
+    color: #000000 !important;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.insight-text {
+    color: #000000 !important;
+    font-size: 14px;
+}
